@@ -4,10 +4,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProductApiController;
 use App\Http\Controllers\Api\CategoryApiController;
 
-// API Produk
-Route::get('/products', [ProductApiController::class, 'index']);
-Route::get('/products/{id}', [ProductApiController::class, 'show']);
+// Endpoint sederhana untuk memastikan REST API berjalan
+Route::get('/test', function () {
+    return response()->json([
+        'success' => true,
+        'message' => 'REST API Laravel 12 PWI2 berhasil berjalan!'
+    ], 200);
+});
 
-// API Kategori
-Route::get('/categories', [CategoryApiController::class, 'index']);
-Route::get('/categories/{id}', [CategoryApiController::class, 'show']);
+// Endpoint CRUD REST API menggunakan apiResource
+Route::apiResource('products', ProductApiController::class);
+Route::apiResource('categories', CategoryApiController::class);
